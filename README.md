@@ -186,6 +186,16 @@ CLONERADAR_TEST_PG=postgresql://localhost/test pytest -q    # also against Postg
 
 The suite includes a real 256-entry Let's Encrypt data tile, with the DER parser checked field by field against `cryptography`, plus an end-to-end watcher run against a fake log that checks resume-after-restart. CI runs the suite and checks that the hypertables and continuous aggregates are created on TimescaleDB.
 
+## What it can't see
+
+Clone Radar only sees names that appear in a certificate. Some lookalikes never put one there:
+
+- **Subdomains on shared hosting.** A clone at `brand-login.github.io`, `*.pages.dev`, `*.vercel.app` or `*.netlify.app` is usually covered by the platform's wildcard certificate (`*.github.io`). The brand name never reaches a CT log, so the radar never sees it. To cover these, feed the hostnames from another source (DNS logs, links people report, search results) into `GET /api/check`.
+- **Wildcard certificates in general.** If someone gets `*.example-host.com` and later serves `brand.example-host.com`, the brand label is not in the certificate.
+- **Plain HTTP sites and sites behind a CDN certificate** that lists only the CDN's names.
+
+A clean scan means no certificate was issued for a lookalike name. It does not mean no lookalike exists.
+
 ## Responsible use
 
 Clone Radar only reads public CT data and never visits the domains it finds. If you report a lookalike to a registrar, host or brand, send the evidence (certificate, CT entry, crt.sh link) and let them decide. Don't publish a list of domains as "scams". A lookalike name might be a parody, a reseller, a security test or a coincidence.
