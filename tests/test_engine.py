@@ -28,6 +28,7 @@ CATCHES = [
 
 # Names that must NOT be flagged: official domains, ordinary words, other businesses.
 CLEAN = [
+    "www.lijunnian.com", "x.0224-ryanjunniawan.workers.dev",
     "a.junnin.workers.dev", "remote.snsit.co.il", "x.jumra-grill-3d.pages.dev",
     "ecobank.com", "www.ecobank.com", "login.ecobank.com", "mtn.com.gh", "momo.mtn.com.gh",
     "trustcheckapp.com", "api.trustcheckapp.com", "momo-bakery.com", "mountainmtn.com", "graphics.com",

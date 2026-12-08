@@ -337,6 +337,12 @@ class Engine:
                             kind = "combo-words"  # brand + ordinary words: 'amazonsilver'
                         else:
                             kind = "contains"  # brand inside an unrelated word: 'transamazonica'
+                        if tech == "lookalike-chars" and kind != "combo":
+                            # a character swap that only reveals the brand inside an ordinary word is
+                            # chance: 'lijunnian' -> 'lijumian' is a name, not Jumia. Keep swaps that
+                            # leave brand + lure words ('rnomo-bonus', 'paypa1login').
+                            exact_words.add(w)
+                            continue
                         for b, k in self._exact.get(w, ()):
                             if len(w) <= 4 and kind != "combo":
                                 continue  # 'mtn' inside 'smtnx' is noise; inside 'mtnbonus' it is not
