@@ -1,0 +1,14 @@
+# Example watchlist of heavily-phished global brands. Useful to see the radar work
+# within minutes (Ghana brands produce fewer, rarer hits). Official domains are the
+# main registrable domains each company uses; extend `official` if you see a real one flagged.
+brands:
+  - {id: paypal, name: PayPal, sector: Payments, official: [paypal.com, paypal.me, paypalobjects.com, paypal-community.com, paypal-corp.com], keywords: [paypal]}
+  - {id: microsoft, name: Microsoft 365, sector: Software, official: [microsoft.com, office.com, live.com, outlook.com, microsoftonline.com, office365.com, sharepoint.com, azure.com, windows.net, msft.net, azurewebsites.net, microsoft365.com, cloudapp.net, azureedge.net, trafficmanager.net, msauth.net], keywords: [microsoft, office365, sharepoint, {word: msft, needs_context: true}], ignore: ['\.microsoft-int\.com$', '\.microsoft-falcon\.net$']}
+  - {id: apple, name: Apple, sector: Tech, official: [apple.com, icloud.com, apple-cloudkit.com, cdn-apple.com], keywords: [icloud, appleid, {word: apple, needs_context: true}]}
+  - {id: coinbase, name: Coinbase, sector: Crypto, official: [coinbase.com, cb.com, coinbase.cloud], keywords: [coinbase]}
+  - {id: binance, name: Binance, sector: Crypto, official: [binance.com, binance.org, binance.us, bnbchain.org, binance.info], keywords: [binance]}
+  - {id: metamask, name: MetaMask, sector: Crypto, official: [metamask.io, consensys.io, consensys.net], keywords: [metamask]}
+  - {id: netflix, name: Netflix, sector: Streaming, official: [netflix.com, netflix.net, nflxvideo.net, nflxext.com, nflximg.net, nflxso.net], keywords: [netflix]}
+  - {id: amazon, name: Amazon, sector: Shopping, official: [amazon.com, amazon.co.uk, amazon.de, amazonaws.com, amazon.in, amazon.fr, amazon.it, amazon.es, amazon.ca, amazon.co.jp, amazon.com.br, amazon.com.au, amazon.nl, amazon.sa, amazon.ae, amazon.pl, amazon.se, amazon.sg, amazon.com.mx, amazon.com.tr, aws.dev, a2z.com, amazon.dev, amazontrust.com], keywords: [amazon]}
+  - {id: dhl, name: DHL, sector: Logistics, official: [dhl.com, dhl.de, dhl.nl, dhl.co.uk, dhl.fr, dhl.es, dhl.it], keywords: [{word: dhl, needs_context: true}]}
+  - {id: whatsapp, name: WhatsApp, sector: Messaging, official: [whatsapp.com, whatsapp.net, wa.me], keywords: [whatsapp]}

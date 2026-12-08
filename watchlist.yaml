@@ -1,0 +1,232 @@
+# Clone Radar watchlist: brands people in Ghana trust with money or identity.
+#
+# official: registrable domains each brand really uses (checked with live DNS on
+#           8 Dec 2026). Certificates for these and their subdomains are never flagged.
+# keywords: words that mean the brand. Words of 4 letters or fewer need a context word
+#           (a lure like "login"/"bonus", a Ghana word, or one listed under context:)
+#           before they count, because short words collide with ordinary names.
+#
+# A match means "this name imitates the brand", never "this site is a scam".
+# Add your own brand with the same shape and restart the watcher.
+
+brands:
+  # ---------------------------------------------------------------- telecom & mobile money
+  - id: mtn
+    name: MTN / MoMo
+    sector: Telecom & mobile money
+    country: GH
+    official: [mtn.com.gh, mtn.com, mtnonline.com, mtn.co.za, mtn.ng, mtn.co.ug, mtn.cm, mtn.ci]
+    keywords:
+      - mtnmomo
+      - {word: mtn, needs_context: true}
+      - {word: momo, needs_context: true}
+    context: [cashout, airtime, bundle, data, sim, ayoba]
+
+  - id: telecel
+    name: Telecel Ghana
+    sector: Telecom & mobile money
+    country: GH
+    official: [telecel.com.gh, telecelcash.com.gh, telecelgroup.com]
+    keywords: [telecel, telecelcash]
+
+  - id: airteltigo
+    name: AT (AirtelTigo)
+    sector: Telecom & mobile money
+    country: GH
+    official: [at.com.gh, airteltigo.com.gh]
+    keywords:
+      - airteltigo
+      - {word: atmoney, fuzzy: false}
+
+  # ---------------------------------------------------------------- banks
+  - id: ecobank
+    name: Ecobank
+    sector: Bank
+    country: GH
+    official: [ecobank.com]
+    keywords: [ecobank]
+
+  - id: gcb
+    name: GCB Bank
+    sector: Bank
+    country: GH
+    official: [gcbbank.com.gh]
+    keywords:
+      - gcbbank
+      - {word: gcb, needs_context: true}
+    context: [bank, banking, ebank, ibank, online]
+
+  - id: absa
+    name: Absa Bank Ghana
+    sector: Bank
+    country: GH
+    official: [absa.com.gh, absa.africa, absa.co.za]
+    keywords:
+      - absabank
+      - {word: absa, needs_context: true}
+    context: [bank, banking, ebank, ibank, online]
+
+  - id: stanbic
+    name: Stanbic Bank Ghana
+    sector: Bank
+    country: GH
+    official: [stanbicbank.com.gh, stanbicbank.co.ke, stanbicibtcbank.com, standardbank.co.za, standardbank.com]
+    keywords: [stanbic, stanbicbank]
+
+  - id: standard-chartered
+    name: Standard Chartered
+    sector: Bank
+    country: GH
+    official: [sc.com, standardchartered.com]
+    keywords: [standardchartered, stanchart]
+
+  - id: fidelity-gh
+    name: Fidelity Bank Ghana
+    sector: Bank
+    country: GH
+    official: [fidelitybank.com.gh, fidelitybank.ng]
+    keywords: [fidelitybank]
+
+  - id: calbank
+    name: CalBank
+    sector: Bank
+    country: GH
+    official: [calbank.net]
+    keywords: [calbank]
+
+  - id: zenith-gh
+    name: Zenith Bank Ghana
+    sector: Bank
+    country: GH
+    official: [zenithbank.com.gh, zenithbank.com]
+    keywords: [zenithbank]
+
+  - id: access-gh
+    name: Access Bank
+    sector: Bank
+    country: GH
+    official: [accessbankplc.com, accessbank.com]
+    keywords: [accessbank, accessbankplc]
+
+  - id: uba
+    name: UBA
+    sector: Bank
+    country: GH
+    official: [ubagroup.com, ubaghana.com]
+    keywords:
+      - ubagroup
+      - {word: uba, needs_context: true}
+    context: [bank, banking, ebank, ibank, online]
+
+  - id: cbg
+    name: Consolidated Bank Ghana
+    sector: Bank
+    country: GH
+    official: [cbg.com.gh]
+    keywords:
+      - {word: cbg, needs_context: true}
+    context: [bank, banking, ebank, ibank, online]
+
+  - id: republic-gh
+    name: Republic Bank Ghana
+    sector: Bank
+    country: GH
+    official: [republicghana.com]
+    keywords: [republicghana]
+
+  - id: gtbank-gh
+    name: GTBank Ghana
+    sector: Bank
+    country: GH
+    official: [gtbghana.com, gtbank.com]
+    keywords: [gtbghana, gtbank]
+
+  - id: socgen-gh
+    name: Societe Generale Ghana
+    sector: Bank
+    country: GH
+    official: [societegenerale.com.gh, societegenerale.com]
+    keywords: [societegenerale]
+
+  - id: firstbank
+    name: FirstBank
+    sector: Bank
+    country: GH
+    official: [firstbankgroup.com, firstbanknigeria.com]
+    keywords: [firstbankgroup]
+
+  # ---------------------------------------------------------------- payments & shopping
+  - id: hubtel
+    name: Hubtel
+    sector: Payments
+    country: GH
+    official: [hubtel.com]
+    keywords: [hubtel]
+
+  - id: zeepay
+    name: Zeepay
+    sector: Payments
+    country: GH
+    official: [myzeepay.com, zeepay.com]
+    keywords: [zeepay, myzeepay]
+
+  - id: expresspay
+    name: expressPay Ghana
+    sector: Payments
+    country: GH
+    official: [expresspaygh.com]
+    keywords: [expresspay, expresspaygh]
+
+  - id: jumia-gh
+    name: Jumia Ghana
+    sector: Shopping
+    country: GH
+    official: [jumia.com.gh, jumia.com, jumia.com.ng, jumia.co.ke, jumia.ma, jumia.com.eg, jumia.ci, jumia.sn, jumia.ug]
+    keywords: [jumia]
+
+  # ---------------------------------------------------------------- government
+  - id: gra
+    name: Ghana Revenue Authority
+    sector: Government
+    country: GH
+    official: [gra.gov.gh]
+    keywords:
+      - {word: gra, needs_context: true, fuzzy: false}
+      - ghanarevenue
+    context: [tax, taxes, tin, vat, refund, revenue]
+
+  - id: ssnit
+    name: SSNIT
+    sector: Government
+    country: GH
+    official: [ssnit.org.gh]
+    keywords: [ssnit]
+
+  - id: nia
+    name: Ghana Card (NIA)
+    sector: Government
+    country: GH
+    official: [nia.gov.gh]
+    keywords: [ghanacard]
+
+  - id: bog
+    name: Bank of Ghana
+    sector: Government
+    country: GH
+    official: [bog.gov.gh]
+    keywords: [bankofghana]
+
+  - id: ghana-gov
+    name: Ghana.gov
+    sector: Government
+    country: GH
+    official: [ghana.gov.gh]
+    keywords: [ghanagov]
+
+  # ---------------------------------------------------------------- the reason this exists
+  - id: trustcheck
+    name: TrustCheck
+    sector: Consumer trust
+    country: GH
+    official: [trustcheckapp.com]
+    keywords: [trustcheck, trustcheckapp]

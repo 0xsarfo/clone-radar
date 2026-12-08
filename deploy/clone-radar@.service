@@ -1,0 +1,34 @@
+# systemd template for a plain VPS (Ubuntu/Debian): one unit per role, same database.
+#   clone-radar@watch  -> reads CT logs (CPU + network)
+#   clone-radar@serve  -> dashboard, API, live feed (stays responsive under load)
+# Install:
+#   sudo useradd --system --create-home --home-dir /opt/clone-radar radar
+#   sudo -u radar git clone <your repo> /opt/clone-radar/app
+#   sudo -u radar python3 -m venv /opt/clone-radar/venv
+#   sudo -u radar /opt/clone-radar/venv/bin/pip install /opt/clone-radar/app
+#   sudo cp deploy/clone-radar@.service /etc/systemd/system/
+#   sudo systemctl enable --now clone-radar@watch clone-radar@serve
+# Put the database URL in /opt/clone-radar/env (chmod 600), e.g.
+#   CLONERADAR_DB=postgresql://tsdbadmin:...@....tsdb.cloud.timescale.com:PORT/tsdb?sslmode=require
+[Unit]
+Description=Clone Radar (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=radar
+WorkingDirectory=/opt/clone-radar/app
+EnvironmentFile=/opt/clone-radar/env
+Environment=HOST=127.0.0.1 PORT=8000 CLONERADAR_PROFILE=balanced CLONERADAR_WORKERS=2
+ExecStart=/opt/clone-radar/venv/bin/cloneradar %i
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/clone-radar
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

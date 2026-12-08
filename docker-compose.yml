@@ -1,0 +1,48 @@
+# Local stack: TimescaleDB + Clone Radar (watcher and dashboard on http://localhost:8000).
+#   docker compose up -d
+# To use Tiger Cloud instead, drop the db service and set CLONERADAR_DB to your service URL.
+services:
+  db:
+    image: timescale/timescaledb:latest-pg17
+    environment:
+      POSTGRES_USER: radar
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me}
+      POSTGRES_DB: cloneradar
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U radar -d cloneradar"]
+      interval: 5s
+      retries: 20
+    restart: unless-stopped
+
+  # Two processes on one database: the watcher does the heavy I/O and parsing, the web
+  # process only answers requests, so the dashboard stays fast under load.
+  watcher:
+    build: .
+    command: ["cloneradar", "watch"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      CLONERADAR_DB: postgresql://radar:${DB_PASSWORD:-change-me}@db:5432/cloneradar
+      CLONERADAR_PROFILE: ${CLONERADAR_PROFILE:-balanced}
+      CLONERADAR_WORKERS: ${CLONERADAR_WORKERS:-2}
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+
+  web:
+    build: .
+    command: ["cloneradar", "serve"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      CLONERADAR_DB: postgresql://radar:${DB_PASSWORD:-change-me}@db:5432/cloneradar
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+
+volumes:
+  pgdata:

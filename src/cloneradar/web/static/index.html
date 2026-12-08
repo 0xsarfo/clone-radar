@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clone Radar: lookalike domains, caught as their certificates are issued</title>
+  <meta name="description" content="Clone Radar reads Certificate Transparency logs in real time and flags new domains that imitate banks, mobile money and government services in Ghana.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Clone Radar">
+  <meta property="og:description" content="Lookalike domains of Ghana's banks, mobile money and government services, caught the moment their HTTPS certificate is issued.">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#feed">Skip to the live feed</a>
+
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <div class="brandmark">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" /><circle cx="16" cy="16" r="8.5" /><circle cx="16" cy="16" r="3" class="dot" /><path d="M16 16 L28.5 9.5" /></svg>
+        <div>
+          <h1>Clone Radar</h1>
+          <p class="tagline">Lookalike domains, caught the moment their HTTPS certificate is issued.</p>
+        </div>
+      </div>
+      <p class="live" id="live" aria-live="off"><span class="pulse" aria-hidden="true"></span><span id="live-text">Connecting…</span></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" aria-label="Last 24 hours">
+      <div class="stat"><span class="num" id="s-entries">–</span><span class="label">certificates read</span></div>
+      <div class="stat"><span class="num" id="s-sightings">–</span><span class="label">lookalikes caught</span></div>
+      <div class="stat"><span class="num" id="s-domains">–</span><span class="label">distinct domains</span></div>
+      <div class="stat"><span class="num" id="s-brands">–</span><span class="label">brands imitated</span></div>
+      <p class="stats-note">Last 24 hours · <span id="s-backend">–</span></p>
+    </section>
+
+    <div class="grid">
+      <section class="feed-col" aria-labelledby="feed-title">
+        <div class="feed-head">
+          <h2 id="feed-title">Live feed</h2>
+          <div class="filters" role="group" aria-label="Filter the feed">
+            <div class="seg" role="radiogroup" aria-label="Minimum severity">
+              <button type="button" role="radio" aria-checked="true" data-min="0">All</button>
+              <button type="button" role="radio" aria-checked="false" data-min="70">High+</button>
+              <button type="button" role="radio" aria-checked="false" data-min="85">Critical</button>
+            </div>
+            <label class="select"><span class="sr">Brand</span>
+              <select id="brand-filter"><option value="">All brands</option></select>
+            </label>
+          </div>
+        </div>
+        <p class="sr" id="announcer" aria-live="polite"></p>
+        <ol class="feed" id="feed" tabindex="-1"></ol>
+        <div class="empty" id="empty" hidden>
+          <p class="empty-title">Nothing imitating these brands yet.</p>
+          <p>The radar is reading every new certificate from the logs it follows (the count above keeps rising). When a certificate is logged for a name that imitates one of these brands, it shows up here within seconds.</p>
+        </div>
+        <button type="button" class="more" id="more" hidden>Show older</button>
+      </section>
+
+      <aside class="side">
+        <section class="panel" aria-labelledby="check-title">
+          <h2 id="check-title">Check a name</h2>
+          <form id="check-form" class="check" autocomplete="off">
+            <label for="check-input" class="sr">Domain name</label>
+            <input id="check-input" name="domain" type="text" inputmode="url" spellcheck="false" placeholder="ecobank-login.xyz" maxlength="253" required>
+            <button type="submit">Check</button>
+          </form>
+          <div id="check-result" class="check-result" aria-live="polite"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="brands-title">
+          <h2 id="brands-title">Most imitated <span class="muted">· 7 days</span></h2>
+          <ol class="brands" id="brands"></ol>
+        </section>
+
+        <section class="panel" aria-labelledby="chart-title">
+          <h2 id="chart-title">Last 48 hours</h2>
+          <div class="chart" id="chart" role="img" aria-label="Lookalikes per hour over the last 48 hours"></div>
+          <div class="legend"><span class="k crit"></span>critical <span class="k high"></span>high <span class="k med"></span>medium</div>
+        </section>
+
+        <section class="panel" aria-labelledby="logs-title">
+          <h2 id="logs-title">Logs followed</h2>
+          <table class="logs" id="logs">
+            <thead><tr><th scope="col">Log</th><th scope="col" class="r">Rate</th><th scope="col" class="r">Behind</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+      </aside>
+    </div>
+
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol>
+        <li><strong>Every public HTTPS certificate is logged.</strong> Browsers only trust certificates that appear in public Certificate Transparency logs, so anyone setting up a lookalike site has to announce its name there first.</li>
+        <li><strong>The radar reads the logs as they grow,</strong> both the classic RFC 6962 logs and the newer tiled logs Let's Encrypt and Google now use, and pulls every name out of every certificate.</li>
+        <li><strong>Each name is compared with the watchlist</strong> for lookalike letters from other alphabets, digit swaps, typos, brand names glued to words like <em>login</em> or <em>bonus</em>, and real domains used as a disguise.</li>
+      </ol>
+      <p class="caveat">A match means a name <em>imitates</em> a brand. It does not mean the site is malicious, and nothing here says it is. Check the certificate on crt.sh and the site itself before acting.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Open source · data from public Certificate Transparency logs · <a href="/api/docs">API</a></p>
+  </footer>
+
+  <template id="tpl-item">
+    <li class="item">
+      <div class="item-main">
+        <span class="score"><span class="score-n"></span><span class="sr"> out of 100</span></span>
+        <div class="item-body">
+          <p class="domain"></p>
+          <p class="meta"><span class="imitates"></span><span class="techs"></span></p>
+        </div>
+        <time class="when"></time>
+        <button type="button" class="expand" aria-expanded="false"><span class="sr">Details</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+      </div>
+      <div class="details" hidden>
+        <ul class="reasons"></ul>
+        <dl class="cert"></dl>
+        <p class="others"></p>
+        <p class="links"><a class="crtsh" target="_blank" rel="noopener noreferrer">Verify on crt.sh</a></p>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

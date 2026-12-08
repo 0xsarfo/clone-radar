@@ -1,0 +1,8 @@
+# HTTPS in front of Clone Radar. Replace the hostname, then: sudo caddy run --config deploy/Caddyfile
+radar.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8000 {
+		# keep the live feed (server-sent events) streaming
+		flush_interval -1
+	}
+}
