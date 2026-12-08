@@ -192,7 +192,7 @@ Clone Radar only sees names that appear in a certificate. Some lookalikes never 
 
 - **Subdomains on shared hosting.** A clone at `brand-login.github.io`, `*.pages.dev`, `*.vercel.app` or `*.netlify.app` is usually covered by the platform's wildcard certificate (`*.github.io`). The brand name never reaches a CT log, so the radar never sees it. To cover these, feed the hostnames from another source (DNS logs, links people report, search results) into `GET /api/check`.
 - **Wildcard certificates in general.** If someone gets `*.example-host.com` and later serves `brand.example-host.com`, the brand label is not in the certificate.
-- **Plain HTTP sites and sites behind a CDN certificate** that lists only the CDN's names.
+- **Plain HTTP sites.** No certificate, nothing to log.
 
 A clean scan means no certificate was issued for a lookalike name. It does not mean no lookalike exists.
 
