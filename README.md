@@ -11,6 +11,10 @@ Clone Radar reads Certificate Transparency logs as they grow and flags new domai
 
 > **A match means a name imitates a brand. It does not mean the site is malicious.** Clone Radar never calls a domain a scam. It shows the evidence (the certificate, the CT log entry, the reasons for the score) and links to crt.sh so anyone can check.
 
+![Checking names on the dashboard](docs/media/check-a-name.gif)
+
+A 90-second walkthrough of the live dashboard: [docs/media/clone-radar-demo.mp4](docs/media/clone-radar-demo.mp4). Everything in it is live data from a run on 8 Dec 2026 (TimescaleDB on Tiger Cloud); only the cursor dot and captions were added for the recording.
+
 ## What it does
 
 - **Reads both kinds of CT log.** It handles the classic RFC 6962 API and the newer static-ct ("tiled") logs. Let's Encrypt and Google now publish only as tiles, so tools that only speak the old API miss most new certificates. Logs are discovered from Chrome's official log list and chosen by their temporal shard, so the radar follows the logs where today's certificates land.
